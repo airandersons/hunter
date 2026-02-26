@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunter School | Nursery & Primary</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #fefdf8;
+            color: #2d3e50;
+            line-height: 1.5;
+        }
+
+        /* colorful, clean palette */
+        :root {
+            --sunshine: #ffb347;
+            --sky: #6ec1e4;
+            --grass: #7ed957;
+            --blossom: #f4a3b8;
+            --lavender: #b39ddb;
+            --deep-navy: #1f3a5f;
+            --paper: #ffffff;
+            --warm-bg: #fff9e6;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        h2:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 5px;
+            background: var(--sunshine);
+            border-radius: 1rem;
+            margin-top: 0.3rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- HEADER / NAVIGATION ----- */
+        .top-bar {
+            background-color: var(--deep-navy);
+            color: white;
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .contact-info i {
+            margin-right: 6px;
+            color: var(--sunshine);
+        }
+        .contact-info span {
+            margin-right: 20px;
+        }
+        .social-icons a {
+            color: white;
+            margin-left: 16px;
+            transition: color 0.2s;
+        }
+        .social-icons a:hover {
+            color: var(--sunshine);
+        }
+
+        .main-header {
+            background-color: var(--paper);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .main-header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            background: var(--sunshine);
+            width: 50px;
+            height: 50px;
+            border-radius: 30% 70% 70% 30% / 30% 55% 45% 70%; /* playful shape */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 6px 10px rgba(255,180,71,0.3);
+        }
+        .school-name h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--deep-navy);
+            line-height: 1.2;
+        }
+        .school-name span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #5f6b7a;
+            letter-spacing: 1px;
+            background: var(--warm-bg);
+            padding: 2px 10px;
+            border-radius: 40px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 28px;
+            font-weight: 500;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--deep-navy);
+            font-size: 1.1rem;
+            transition: 0.2s;
+            border-bottom: 3px solid transparent;
+            padding-bottom: 4px;
+        }
+        .nav-menu a:hover {
+            border-bottom-color: var(--sunshine);
+            color: #1f3a5f;
+        }
+
+        /* ----- HERO SECTION (stock photo feel) ----- */
+        .hero {
+            background: linear-gradient(145deg, #ffeacc, #fff2d7);
+            padding: 48px 0;
+        }
+        .hero .container {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .hero-text {
+            flex: 1 1 300px;
+        }
+        .hero-text h2 {
+            font-size: 3rem;
+            line-height: 1.2;
+            color: var(--deep-navy);
+        }
+        .hero-text h2:after {
+            display: none;
+        }
+        .hero-text p {
+            font-size: 1.2rem;
+            margin: 24px 0 32px;
+            color: #2d4b64;
+        }
+        .btn {
+            background-color: var(--sunshine);
+            color: var(--deep-navy);
+            border: none;
+            padding: 14px 34px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(255,180,71,0.3);
+            transition: 0.2s;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background-color: #ffa01e;
+            transform: translateY(-3px);
+            box-shadow: 0 16px 24px rgba(255,180,71,0.4);
+        }
+        .hero-image {
+            flex: 1 1 300px;
+            background: url('https://images.pexels.com/photos/8612946/pexels-photo-8612946.jpeg?auto=compress&cs=tinysrgb&w=600') center/cover;
+            background-color: #c4d7e0; /* fallback */
+            min-height: 320px;
+            border-radius: 40% 60% 40% 60% / 50% 40% 60% 50%;
+            box-shadow: 20px 20px 0 var(--sky);
+            transition: 0.3s;
+        }
+        /* second stock photo alternative if image fails, but we keep it lively */
+        .hero-image {
+            background-blend-mode: overlay;
+        }
+
+        /* features / pillars */
+        .features {
+            padding: 70px 0;
+            background-color: white;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+        .feature-card {
+            background: var(--warm-bg);
+            padding: 32px 20px;
+            border-radius: 40px 16px 40px 16px;
+            text-align: center;
+            transition: 0.2s;
+            border: 2px solid transparent;
+            box-shadow: 0 10px 22px rgba(0,0,0,0.02);
+        }
+        .feature-card:hover {
+            border-color: var(--sunshine);
+            transform: scale(1.02);
+        }
+        .feature-card i {
+            font-size: 3.2rem;
+            color: var(--sky);
+            margin-bottom: 16px;
+            background: #d9f0fa;
+            padding: 18px;
+            border-radius: 50%;
+        }
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            color: var(--deep-navy);
+        }
+        .feature-card p {
+            color: #3f4f5f;
+        }
+
+        /* programs / grades */
+        .programs {
+            background: linear-gradient(120deg, #f6f9fc 0%, #ffffff 100%);
+            padding: 70px 0;
+        }
+        .program-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .program-card {
+            background: white;
+            flex: 1 1 280px;
+            border-radius: 40px 12px 40px 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(110, 193, 228, 0.15);
+            transition: 0.3s;
+        }
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 35px rgba(0,0,0,0.1);
+        }
+        .program-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        .nursery-img {
+            background-image: url('https://images.pexels.com/photos/5905497/pexels-photo-5905497.jpeg?auto=compress&cs=tinysrgb&w=600');
+        }
+        .primary-img {
+            background-image: url('https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg?auto=compress&cs=tinysrgb&w=600');
+        }
+        .after-img {
+            background-image: url('https://images.pexels.com/photos/3769982/pexels-photo-3769982.jpeg?auto=compress&cs=tinysrgb&w=600');
+        }
+        .program-content {
+            padding: 24px 20px 28px;
+        }
+        .program-content h3 {
+            font-size: 1.9rem;
+            color: var(--deep-navy);
+            margin-bottom: 10px;
+        }
+        .program-content p {
+            margin-bottom: 18px;
+            color: #3f4f5f;
+        }
+        .program-tag {
+            background: var(--lavender);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            display: inline-block;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* why choose us (icons) */
+        .why-us {
+            padding: 70px 0;
+            background-color: #faf6ea;
+        }
+        .why-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+        .why-left {
+            flex: 1 1 280px;
+        }
+        .why-left h2 {
+            margin-bottom: 0.5rem;
+        }
+        .why-left ul {
+            list-style: none;
+            margin: 30px 0;
+        }
+        .why-left li {
+            margin: 20px 0;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .why-left i {
+            color: var(--grass);
+            font-size: 1.8rem;
+            width: 40px;
+        }
+        .why-right {
+            flex: 1 1 280px;
+            background: url('https://images.pexels.com/photos/4977412/pexels-photo-4977412.jpeg?auto=compress&cs=tinysrgb&w=600') center/cover;
+            min-height: 300px;
+            border-radius: 30% 70% 40% 60% / 40% 40% 60% 60%;
+            box-shadow: -20px 20px 0 var(--blossom);
+        }
+
+        /* testimonials / cute */
+        .testimonials {
+            padding: 70px 0;
+            background-color: white;
+        }
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .testi-item {
+            background: #fffef8;
+            padding: 30px 20px 30px 30px;
+            border-radius: 40px 0 40px 0;
+            border-left: 8px solid var(--sunshine);
+            box-shadow: 0 6px 18px #f0e6d2;
+        }
+        .testi-item i {
+            color: var(--sky);
+            font-size: 2rem;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+        .testi-item p {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .testi-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--grass);
+        }
+
+        /* CTA */
+        .cta {
+            background: var(--deep-navy);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .cta h2 {
+            color: white;
+        }
+        .cta h2:after {
+            background: var(--sunshine);
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cta .btn {
+            background-color: var(--sunshine);
+            color: var(--deep-navy);
+            margin-top: 24px;
+            box-shadow: 0 8px 0 #b16f1a;
+        }
+
+        /* footer */
+        .footer {
+            background: #162b3a;
+            color: #dad8d4;
+            padding: 48px 0 24px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 32px;
+        }
+        .footer-col p {
+            margin: 16px 0;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+        .footer i {
+            color: var(--sunshine);
+            margin-right: 8px;
+        }
+        .footer a {
+            color: #c0d4e0;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            color: var(--sunshine);
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 48px;
+            padding-top: 20px;
+            border-top: 1px solid #2b4b5e;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .main-header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+            }
+            .hero-text h2 {
+                font-size: 2.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- top bar with icons -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="contact-info">
+                <i class="fas fa-phone-alt"></i> <span>+123 456 7890</span>
+                <i class="fas fa-envelope"></i> <span>hello@hunterschool.edu</span>
+                <i class="fas fa-map-marker-alt"></i> <span>15 Oak Lane, Huntersville</span>
+            </div>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- main header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fas fa-tree"></i></div>
+                <div class="school-name">
+                    <h1>Hunter School</h1>
+                    <span>Nursery & Primary</span>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Nursery</a>
+                <a href="#">Primary</a>
+                <a href="#">Admissions</a>
+                <a href="#">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- hero section with stock photo -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-text">
+                <h2>Where little minds grow big dreams</h2>
+                <p>A joyful journey from nursery through primary. Curiosity, care, and confidence – every step of the way.</p>
+                <a href="#" class="btn">Schedule a visit <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></a>
+            </div>
+            <div class="hero-image" title="happy kids in classroom - stock photo" role="img" aria-label="children learning happily"></div>
+        </div>
+    </section>
+
+    <!-- feature icons -->
+    <section class="features">
+        <div class="container">
+            <h2>Our joyful world</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <h3>Play-based</h3>
+                    <p>Learning through discovery, games, and creative exploration.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Nature strong</h3>
+                    <p>Outdoor classrooms, gardening, and daily connection with nature.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Safe & caring</h3>
+                    <p>Small class sizes with nurturing teachers and staff.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Early literacy</h3>
+                    <p>Rich language immersion from nursery through primary.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- programs: nursery & primary (stock photo cards) -->
+    <section class="programs">
+        <div class="container">
+            <h2>Our learning paths</h2>
+            <div class="program-cards">
+                <div class="program-card">
+                    <div class="program-img nursery-img"></div>
+                    <div class="program-content">
+                        <h3>Nursery</h3>
+                        <p>Ages 2–4. Sensory play, music, movement, and first friendships.</p>
+                        <span class="program-tag"><i class="far fa-smile"></i> 3–4 hours</span>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-img primary-img"></div>
+                    <div class="program-content">
+                        <h3>Primary</h3>
+                        <p>Grades K–5. Project-based, with arts, sciences, and character.</p>
+                        <span class="program-tag"><i class="fas fa-apple-alt"></i> Full day</span>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-img after-img"></div>
+                    <div class="program-content">
+                        <h3>After care</h3>
+                        <p>Creative enrichment, homework support, and free play till 6pm.</p>
+                        <span class="program-tag"><i class="fas fa-music"></i> Extended</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- why us (icons + stock) -->
+    <section class="why-us">
+        <div class="container why-flex">
+            <div class="why-left">
+                <h2>Why families<br>choose Hunter</h2>
+                <ul>
+                    <li><i class="fas fa-chalkboard-teacher"></i> Exceptional teacher-to-child ratios</li>
+                    <li><i class="fas fa-bus"></i> Safe transport door-to-door</li>
+                    <li><i class="fas fa-utensils"></i> Organic, chef-prepared meals</li>
+                    <li><i class="fas fa-tree"></i> 2-acre outdoor classroom</li>
+                    <li><i class="fas fa-paint-brush"></i> Art, music & mindfulness daily</li>
+                </ul>
+            </div>
+            <div class="why-right" title="children playing outside - stock photo"></div>
+        </div>
+    </section>
+
+    <!-- testimonials with placeholder faces (icon style) but we use images from placeholder / demo (via pexels) actually we use avatar images from ui faces but they're decorative -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>Happy hearts</h2>
+            <div class="testi-grid">
+                <div class="testi-item">
+                    <i class="fas fa-quote-left"></i>
+                    <p>My daughter started nursery here at 2.5. She blossoms every day – the teachers are incredible.</p>
+                    <div class="testi-author">
+                        <!-- stock photo avatar style (pexels) but using a placeholder image from pexels small face -->
+                        <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop" alt="parent photo" loading="lazy">
+                        <div><strong>Nina P.</strong><br> <span style="font-size:0.9rem;">Nursery parent</span></div>
+                    </div>
+                </div>
+                <div class="testi-item">
+                    <i class="fas fa-quote-left"></i>
+                    <p>The primary program challenges my son while keeping learning fun. He loves the science lab!</p>
+                    <div class="testi-author">
+                        <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop" alt="parent" loading="lazy">
+                        <div><strong>Marcus V.</strong><br> <span style="font-size:0.9rem;">Primary parent</span></div>
+                    </div>
+                </div>
+                <div class="testi-item">
+                    <i class="fas fa-quote-left"></i>
+                    <p>I love the community. Both my children are excited every morning – that says everything.</p>
+                    <div class="testi-author">
+                        <img src="https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=150&h=150&fit=crop" alt="parent" loading="lazy">
+                        <div><strong>Leila M.</strong><br> <span style="font-size:0.9rem;">Parent of 2</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- call to action -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to explore Hunter School?</h2>
+            <p style="font-size:1.3rem; max-width:600px; margin:0 auto;">We’d love to meet your family. Book a tour or request a brochure.</p>
+            <a href="#" class="btn"><i class="fas fa-calendar-check" style="margin-right:8px;"></i> Book a tour</a>
+            <a href="#" class="btn" style="background-color:white; color:var(--deep-navy); margin-left:16px; box-shadow:0 8px 0 #bac9d9;">Contact us</a>
+        </div>
+    </section>
+
+    <!-- footer with icons and info -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-tree"></i> Hunter School
+                    </div>
+                    <p>Nurturing curiosity from nursery through primary. Accredited and loving since 1994.</p>
+                    <p><i class="fas fa-map-pin"></i> 15 Oak Lane, Huntersville</p>
+                </div>
+                <div class="footer-col">
+                    <h4><i class="fas fa-compass"></i> Explore</h4>
+                    <ul style="list-style:none; margin-top:10px;">
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Nursery programme</a></li>
+                        <li><a href="#">Primary years</a></li>
+                        <li><a href="#">Tuition & aid</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4><i class="fas fa-hand-holding-heart"></i> Connect</h4>
+                    <ul style="list-style:none; margin-top:10px;">
+                        <li><i class="fas fa-phone"></i> +123 456 7890</li>
+                        <li><i class="fas fa-envelope"></i> admissions@hunterschool.edu</li>
+                        <li><i class="fab fa-instagram"></i> @hunterschool</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4><i class="fas fa-clock"></i> Hours</h4>
+                    <p>Nursery: 8:30 – 12:30<br>Primary: 8:30 – 15:30<br>AfterCare: till 18:00</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Hunter School (Nursery & Primary). All rights reserved. Photos by Pexels (stock).
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
